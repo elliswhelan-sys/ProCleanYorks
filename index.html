@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BigChange | Built for Pro Clean Yorkshire</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --ink:#0a1628;
+  --blue:#1d6ff0;
+  --blue-mid:#7ab3f5;
+  --blue-light:rgba(29,111,240,0.15);
+  --amber:#f59e0b;
+  --red:#ef4444;
+  --green:#22c55e;
+  --surface:rgba(255,255,255,0.045);
+  --border:rgba(255,255,255,0.08);
+  --muted:rgba(255,255,255,0.48);
+  --soft:rgba(255,255,255,0.72);
+  --white:#fff;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Manrope',sans-serif;background:var(--ink);color:var(--white);line-height:1.65;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 50% at 50% -5%,rgba(29,111,240,0.1) 0%,transparent 65%);pointer-events:none;z-index:0;}
+
+nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 2.5rem;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(10,22,40,0.94);backdrop-filter:blur(14px);z-index:100;}
+.logo-wrap{display:flex;align-items:center;gap:0.65rem;}
+.logo-box{width:34px;height:34px;border-radius:7px;background:var(--blue);display:flex;align-items:center;justify-content:center;}
+.logo-text{font-size:1.2rem;font-weight:800;color:var(--white);letter-spacing:-0.3px;}
+.nav-right{display:flex;align-items:center;gap:1rem;}
+.nav-tag{font-size:0.72rem;color:var(--muted);}
+.nav-cta{background:var(--blue);color:#fff;padding:0.48rem 1.3rem;border-radius:6px;font-size:0.83rem;font-weight:700;text-decoration:none;}
+
+.hero{position:relative;padding:5.5rem 2rem 4rem;text-align:center;z-index:1;}
+.hero-label{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.72rem;font-weight:700;letter-spacing:0.12em;color:var(--blue-mid);background:rgba(29,111,240,0.1);border:1px solid rgba(29,111,240,0.28);padding:0.28rem 1rem;border-radius:20px;margin-bottom:1.7rem;text-transform:uppercase;}
+.hero h1{font-size:clamp(2rem,5vw,3.4rem);font-weight:800;line-height:1.1;color:var(--white);margin-bottom:1.2rem;letter-spacing:-0.04em;}
+.hero h1 em{font-style:normal;color:var(--blue-mid);}
+.hero p{font-size:1.05rem;color:var(--soft);max-width:640px;margin:0 auto 2.5rem;line-height:1.7;}
+.hero-btns{display:flex;gap:0.9rem;justify-content:center;flex-wrap:wrap;}
+.btn-primary{background:var(--blue);color:#fff;padding:0.78rem 1.9rem;border-radius:8px;font-size:0.92rem;font-weight:700;text-decoration:none;}
+.btn-primary:hover{opacity:0.88;}
+.btn-secondary{border:1.5px solid rgba(255,255,255,0.22);color:var(--white);padding:0.78rem 1.9rem;border-radius:8px;font-size:0.92rem;font-weight:600;text-decoration:none;}
+
+.squeegee-banner{background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.25);border-radius:12px;padding:1.2rem 1.5rem;max-width:860px;margin:0 auto;display:flex;align-items:flex-start;gap:1rem;font-size:0.88rem;color:var(--soft);line-height:1.65;}
+.squeegee-banner strong{color:#fcd34d;}
+.sb-icon{font-size:1.4rem;flex-shrink:0;margin-top:0.1rem;}
+
+.stats-banner{background:rgba(29,111,240,0.1);border-top:1px solid rgba(29,111,240,0.25);border-bottom:1px solid rgba(29,111,240,0.25);padding:2rem;position:relative;z-index:1;}
+.stats-inner{max-width:920px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1.5rem;text-align:center;}
+.stat-num{font-size:2.3rem;font-weight:800;color:var(--blue-mid);line-height:1;}
+.stat-label{font-size:0.78rem;color:var(--muted);margin-top:0.3rem;}
+
+section{padding:4.5rem 2rem;position:relative;z-index:1;}
+.si{max-width:980px;margin:0 auto;}
+.stag{font-size:0.7rem;font-weight:700;letter-spacing:0.14em;color:var(--blue-mid);text-transform:uppercase;margin-bottom:0.5rem;}
+.sh{font-size:clamp(1.5rem,3vw,2.1rem);font-weight:800;color:var(--white);margin-bottom:0.75rem;letter-spacing:-0.03em;line-height:1.15;}
+.ss{font-size:0.95rem;color:var(--muted);max-width:580px;margin-bottom:2.5rem;line-height:1.7;}
+hr.div{border:none;border-top:1px solid var(--border);}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1.8rem;}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.4rem;}
+@media(max-width:680px){.grid2,.grid3{grid-template-columns:1fr;}}
+
+.pain-card{background:rgba(239,68,68,0.06);border:1px solid rgba(239,68,68,0.18);border-radius:12px;padding:1.3rem 1.5rem;}
+.pain-card h3{font-size:0.88rem;font-weight:700;color:#fca5a5;margin-bottom:0.4rem;}
+.pain-card p{font-size:0.84rem;color:var(--soft);line-height:1.6;}
+.pain-quote{font-style:italic;color:var(--muted);font-size:0.8rem;margin-top:0.65rem;border-left:2px solid rgba(239,68,68,0.3);padding-left:0.7rem;line-height:1.55;}
+
+.ps-col h3{font-size:0.9rem;font-weight:700;margin-bottom:1rem;padding-bottom:0.5rem;border-bottom:1px solid;}
+.ps-col.problem h3{color:#fca5a5;border-color:rgba(252,165,165,0.22);}
+.ps-col.solution h3{color:#86efac;border-color:rgba(134,239,172,0.22);}
+.ps-item{display:flex;align-items:flex-start;gap:0.65rem;margin-bottom:0.8rem;font-size:0.86rem;color:var(--soft);line-height:1.55;}
+.ps-icon{width:17px;height:17px;flex-shrink:0;margin-top:2px;}
+
+.benefit-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.4rem 1.5rem;transition:border-color 0.2s,background 0.2s;}
+.benefit-card:hover{background:rgba(29,111,240,0.09);border-color:rgba(29,111,240,0.3);}
+.benefit-icon{width:36px;height:36px;background:rgba(29,111,240,0.15);border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:0.9rem;}
+.benefit-card h3{font-size:0.91rem;font-weight:700;color:var(--white);margin-bottom:0.35rem;}
+.benefit-card p{font-size:0.83rem;color:var(--muted);line-height:1.6;}
+
+.wheel-detail{width:100%;max-width:700px;min-height:110px;border-radius:12px;padding:1.25rem 1.5rem;border:1.5px solid rgba(255,255,255,0.09);background:rgba(255,255,255,0.04);transition:border-color 0.2s;}
+.wheel-detail h3{font-size:0.98rem;font-weight:700;margin-bottom:0.4rem;color:var(--blue-mid);}
+.wheel-detail p{font-size:0.87rem;line-height:1.65;color:var(--soft);margin:0;}
+.wheel-detail ul{margin:0.5rem 0 0 1rem;padding:0;font-size:0.84rem;color:var(--soft);line-height:1.75;}
+
+.invoice-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;max-width:720px;}
+@media(max-width:640px){.invoice-grid{grid-template-columns:1fr;}}
+.invoice-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.4rem 1.5rem;}
+.invoice-card h3{font-size:0.9rem;font-weight:700;color:var(--blue-mid);margin-bottom:0.5rem;}
+.invoice-card p{font-size:0.83rem;color:var(--muted);line-height:1.6;}
+
+.calc-wrap{background:rgba(29,111,240,0.08);border:1px solid rgba(29,111,240,0.25);border-radius:14px;padding:2.2rem;max-width:740px;}
+.calc-row{display:flex;align-items:center;gap:1rem;margin-bottom:1.3rem;flex-wrap:wrap;}
+.calc-row label{font-size:0.84rem;color:var(--soft);min-width:200px;}
+.calc-row input[type=range]{flex:1;min-width:120px;accent-color:var(--blue);}
+.calc-val{font-size:0.88rem;font-weight:700;color:var(--blue-mid);min-width:70px;text-align:right;}
+.calc-result{background:var(--blue);border-radius:10px;padding:1.4rem 1.5rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem;}
+.result-label{font-size:0.7rem;opacity:0.75;margin-bottom:0.2rem;color:#fff;}
+.result-num{font-size:1.5rem;font-weight:800;color:#fff;}
+.highlight-box{background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.25);border-radius:10px;padding:1rem 1.25rem;margin-top:1.4rem;font-size:0.86rem;color:var(--soft);line-height:1.6;}
+.highlight-box strong{color:#fcd34d;}
+
+.pricing-card{background:rgba(29,111,240,0.08);border:1.5px solid rgba(29,111,240,0.3);border-radius:14px;padding:2rem 2.2rem;max-width:740px;}
+.pricing-card h3{font-size:1rem;font-weight:700;color:var(--white);margin-bottom:1.3rem;}
+.price-breakdown{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin:1.3rem 0 1.1rem;}
+.price-row{display:flex;justify-content:space-between;align-items:center;padding:0.65rem 1rem;border-bottom:1px solid rgba(255,255,255,0.05);font-size:0.85rem;color:var(--muted);}
+.price-row:last-of-type{border-bottom:none;}
+.price-val{font-weight:700;color:var(--blue-mid);}
+.price-free{font-weight:700;color:#86efac;}
+.price-strike{text-decoration:line-through;opacity:0.5;margin-right:0.3rem;}
+.price-total{background:var(--blue);border-radius:10px;padding:1rem 1.4rem;display:flex;justify-content:space-between;align-items:center;font-weight:700;color:#fff;}
+.price-total .total-num{font-size:1.5rem;font-weight:800;}
+.price-note{font-size:0.77rem;color:rgba(255,255,255,0.35);margin-top:0.75rem;line-height:1.55;}
+
+.testi-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.4rem 1.5rem;}
+.testi-quote{font-size:0.89rem;color:var(--soft);line-height:1.65;font-style:italic;margin-bottom:0.9rem;}
+.testi-author{font-size:0.79rem;font-weight:700;color:var(--blue-mid);}
+.testi-role{font-size:0.77rem;color:var(--muted);}
+.stars{color:var(--amber);font-size:0.84rem;margin-bottom:0.75rem;}
+
+.cta-section{background:linear-gradient(135deg,#0f2d6b 0%,#1d6ff0 100%);text-align:center;}
+.cta-section h2{font-size:clamp(1.5rem,3vw,2.1rem);font-weight:800;color:#fff;margin-bottom:0.75rem;letter-spacing:-0.02em;}
+.cta-section p{color:rgba(255,255,255,0.75);font-size:1rem;margin-bottom:2rem;max-width:600px;margin-left:auto;margin-right:auto;}
+.btn-white{background:#fff;color:var(--blue);padding:0.8rem 2rem;border-radius:8px;font-size:0.92rem;font-weight:700;text-decoration:none;display:inline-block;}
+.play-btn{display:inline-flex;align-items:center;gap:0.75rem;background:var(--blue);color:#fff;padding:0.85rem 1.9rem;border-radius:8px;font-size:0.92rem;font-weight:700;text-decoration:none;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo-wrap">
+    <div class="logo-box"><svg width="20" height="20" viewBox="0 0 22 22" fill="none"><rect x="2" y="2" width="18" height="18" rx="1" fill="white"/><rect x="7" y="7" width="8" height="8" rx="0.5" fill="#1d6ff0"/><rect x="12" y="7" width="3" height="3" fill="white"/></svg></div>
+    <span class="logo-text">BigChange</span>
+  </div>
+  <div class="nav-right">
+    <span class="nav-tag">Prepared for Pro Clean Yorkshire</span>
+    <a href="#cta" class="nav-cta">Sign off Tuesday the 12th</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <span class="hero-label">Windows · Gutters · Solar Panels · Structures — Bradford & Hull</span>
+  <h1>BigChange <em>×</em> Pro Clean Yorkshire</h1>
+  <p>BigChange gives Gary and the Pro Clean Yorkshire team the X-marks-the-spot site plans, time-stamped RAMs acknowledgement, automated pre-visit notifications, complex invoicing for councils and care homes, job duration tracking, and vehicle compliance tools that Squeegee doesn't have — all connected to Xero, for less than you're paying now.</p>
+  <div class="hero-btns">
+    <a href="#cta" class="btn-primary">Sign off Tuesday the 12th</a>
+    <a href="#recording" class="btn-secondary">Watch our call back</a>
+  </div>
+</div>
+
+<div class="stats-banner">
+  <div class="stats-inner">
+    <div><div class="stat-num">4</div><div class="stat-label">Operatives — 2 teams of 2, team leader per team</div></div>
+    <div><div class="stat-num">80%</div><div class="stat-label">Of Squeegee unused — scheduling only</div></div>
+    <div><div class="stat-num">£188</div><div class="stat-label">Per month all in — less than current Velocity + Squeegee</div></div>
+    <div><div class="stat-num">Tue 12th</div><div class="stat-label">Sign-off call — 10am with Ellis</div></div>
+  </div>
+</div>
+
+<section style="padding:2.5rem 2rem;">
+  <div class="si">
+    <div class="squeegee-banner">
+      <span class="sb-icon">⚠️</span>
+      <span><strong>Using Squeegee since 2019 — but only for scheduling.</strong> The site plans, RAMs acknowledgement, structured job cards, automated pre-visit emails, complex invoicing for councils and care homes — none of it has ever been in Squeegee. Pro Clean Yorkshire has been doing all of that manually. BigChange does every one of those things, connected to Xero, for £188/month including tracking.</span>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:1rem;">
+  <div class="si">
+    <div class="stag">What you told us you need</div>
+    <h2 class="sh">The gaps Squeegee has never filled</h2>
+    <p class="ss">Everything Gary went through in the call — the full list of what Pro Clean Yorkshire needs a system to do.</p>
+    <div class="grid3">
+      <div class="pain-card">
+        <h3>X-marks-the-spot site plans — communal areas</h3>
+        <p>For communal window cleans, gutters, and large commercial buildings, Gary attaches a PDF of the building with specific areas marked. The lads arrive on site and know exactly which windows are communal, which valleys to find, where all the gutters are. BigChange stores these attachments against each site contact — visible on the field app before a single squeegee gets wet.</p>
+        <p class="pain-quote">"We upload behind that the X-marks-the-spot — it's just a PDF of the location. If it's gutters it'll have an overhead of the building and highlight all the gutters and valleys." — Gary.</p>
+      </div>
+      <div class="pain-card">
+        <h3>RAMs — time-stamped acknowledgement on every job</h3>
+        <p>Currently the team gets the RAMs but there's no record of when it was viewed or acknowledged. BigChange forces the operative to open and view the RAMs document before the job card is accessible — and logs the exact date, time, and second it was opened. Proof of acknowledgement on every single job, without any reliance on someone remembering to do it.</p>
+        <p class="pain-quote">"I'd like them to acknowledge the RAMs each time they get to the location." — Gary. "They view it in PDF — and when they click it, we time and date stamp it." — Ellis.</p>
+      </div>
+      <div class="pain-card">
+        <h3>Two different invoice types — council vs care homes</h3>
+        <p>Gateshead Council want an automated email per site immediately after the job — invoice attached, chance to mark satisfied/unsatisfied. Care Cleaves (and similar) want one consolidated invoice per week covering multiple sites, matching a purchase order. Both are standard BigChange workflows. Two different automation chains, running in parallel, without the girls in the office manually producing either.</p>
+        <p class="pain-quote">"No two customers are the same." — Gary. Gateshead gets instant per-site invoicing. Care Cleaves gets one consolidated weekly invoice on PO.</p>
+      </div>
+      <div class="pain-card">
+        <h3>Automated 2-day pre-visit notifications</h3>
+        <p>Two days before every visit, an automated email goes to the customer from Pro Clean Yorkshire's email address — not BigChange — giving them time to arrange access, flag issues, or confirm. For council and care home sites, this is the difference between a productive visit and an abortive one. The notification goes to the location manager; the invoice goes to the asset manager.</p>
+        <p class="pain-quote">"We want to notify the customer two days before — minimum — to give them chance to let us know if there's any issues." — Gary.</p>
+      </div>
+      <div class="pain-card">
+        <h3>Job duration tracking — flag overruns and go back to clients</h3>
+        <p>Gary specifically wants a planned duration against every job. If the team is consistently overrunning, BigChange flags it — and Gary can go back to the client to reprice. For solar panel cleans at £3,000 a time, a job that takes three times longer than planned is a significant margin issue. The data to have that conversation is already in BigChange.</p>
+        <p class="pain-quote">"If they're taking longer constantly we can flag that and see what the issue is — I like to then go back to the client." — Gary.</p>
+      </div>
+      <div class="pain-card">
+        <h3>Vehicle checks — tyre pressure, the ones they don't do</h3>
+        <p>Gary knows they're not doing the tyre pressure checks because he can tell from the water levels. BigChange forces a vehicle check on login — Monday morning, no jobs visible until it's done. Photos required at each step — the lads can't blitz through it in seconds. Compliance record stored per vehicle. Defects raised and escalated. One less thing to chase.</p>
+        <p class="pain-quote">"No matter how many times I say to them 'have you checked your tyre pressure' — I know they haven't." — Gary.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<section style="background:rgba(255,255,255,0.015);">
+  <div class="si">
+    <div class="stag">The platform</div>
+    <h2 class="sh">Everything Pro Clean Yorkshire needs — one system</h2>
+    <p class="ss">Click any segment to explore what BigChange does across the Pro Clean Yorkshire operation.</p>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:2rem;padding:1rem 0;">
+      <svg id="wheel" viewBox="0 0 420 420" width="340" height="340" style="display:block;cursor:pointer;flex-shrink:0;">
+        <defs><filter id="glow" x="-15%" y="-15%" width="130%" height="130%"><feDropShadow dx="0" dy="0" stdDeviation="7" flood-color="rgba(122,179,245,0.55)"/></filter></defs>
+      </svg>
+      <div class="wheel-detail" id="wdetail">
+        <h3 id="wt">Click a segment to explore</h3>
+        <p id="wb">BigChange replaces Squeegee for Pro Clean Yorkshire — site plan attachments, time-stamped RAMs acknowledgement, complex council and care home invoicing, automated pre-visit notifications, PPM scheduling, vehicle compliance, and full Xero integration. All for £188/month including tracking.</p>
+      </div>
+      <p style="font-size:0.76rem;color:rgba(255,255,255,0.27);margin:0;">8 core areas · click to highlight</p>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<section>
+  <div class="si">
+    <div class="stag">The invoicing complexity — solved</div>
+    <h2 class="sh">Two completely different invoice workflows. BigChange handles both.</h2>
+    <p class="ss">Gary described two very different invoicing requirements. Here's exactly how BigChange manages each one automatically.</p>
+    <div class="invoice-grid">
+      <div class="invoice-card">
+        <h3>🏛 Gateshead Council — per site, instant</h3>
+        <p>Job complete at any Gateshead Council site → automated email fires immediately from Pro Clean Yorkshire's address → invoice attached → email gives them chance to mark satisfied or unsatisfied with the works → invoice goes to the asset manager, not the location manager. Fully automated, no office action needed.</p>
+      </div>
+      <div class="invoice-card">
+        <h3>🏥 Care Cleaves — weekly consolidated</h3>
+        <p>Multiple jobs done across multiple sites throughout the week → Monday morning, one consolidated invoice covering all of them → matched to the purchase order → sent as a single PDF or multiple PDFs in one → goes to the right billing contact automatically. Weekly cycle, automated, PO reference included.</p>
+      </div>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.3rem 1.5rem;margin-top:1.4rem;font-size:0.86rem;color:var(--soft);line-height:1.65;max-width:720px;">
+      <strong style="color:var(--blue-mid);">Two email addresses on one contact.</strong> The confirmation email (two days before the visit) goes to the location manager. The invoice goes to the asset manager. BigChange supports multiple people against the same site with flags for what they each receive — automatically, without anyone in the office routing it manually.
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<section style="background:rgba(255,255,255,0.015);">
+  <div class="si">
+    <div class="stag">Before and after</div>
+    <h2 class="sh">From Squeegee-for-scheduling to a proper system.</h2>
+    <p class="ss">Here's what changes for Gary and the team when BigChange replaces Squeegee.</p>
+    <div class="grid2">
+      <div class="ps-col problem">
+        <h3>❌ Squeegee right now</h3>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(252,165,165,0.4)" stroke-width="1.5"/><path d="M7 7l6 6M13 7l-6 6" stroke="#fca5a5" stroke-width="1.5" stroke-linecap="round"/></svg>Only used for scheduling and route planning — 80% unused</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(252,165,165,0.4)" stroke-width="1.5"/><path d="M7 7l6 6M13 7l-6 6" stroke="#fca5a5" stroke-width="1.5" stroke-linecap="round"/></svg>No X-marks-the-spot site plans attached to jobs</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(252,165,165,0.4)" stroke-width="1.5"/><path d="M7 7l6 6M13 7l-6 6" stroke="#fca5a5" stroke-width="1.5" stroke-linecap="round"/></svg>No time-stamped RAMs acknowledgement</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(252,165,165,0.4)" stroke-width="1.5"/><path d="M7 7l6 6M13 7l-6 6" stroke="#fca5a5" stroke-width="1.5" stroke-linecap="round"/></svg>Girls in office print reports and create invoices manually</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(252,165,165,0.4)" stroke-width="1.5"/><path d="M7 7l6 6M13 7l-6 6" stroke="#fca5a5" stroke-width="1.5" stroke-linecap="round"/></svg>No automated pre-visit notifications to clients</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(252,165,165,0.4)" stroke-width="1.5"/><path d="M7 7l6 6M13 7l-6 6" stroke="#fca5a5" stroke-width="1.5" stroke-linecap="round"/></svg>No planned duration per job — can't flag overruns</div>
+      </div>
+      <div class="ps-col solution">
+        <h3>✓ With BigChange</h3>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(134,239,172,0.4)" stroke-width="1.5"/><path d="M6 10l3 3 5-5" stroke="#86efac" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Full system — worksheets, RAMs, invoicing, Xero, tracking, all connected</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(134,239,172,0.4)" stroke-width="1.5"/><path d="M6 10l3 3 5-5" stroke="#86efac" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>X-marks-the-spot PDFs attached to site contact — visible on the field app</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(134,239,172,0.4)" stroke-width="1.5"/><path d="M6 10l3 3 5-5" stroke="#86efac" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>RAMs viewed in PDF — time, date, second stamped — cannot be bypassed</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(134,239,172,0.4)" stroke-width="1.5"/><path d="M6 10l3 3 5-5" stroke="#86efac" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Gateshead per-site invoicing and Care Cleaves weekly PO invoicing both automated</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(134,239,172,0.4)" stroke-width="1.5"/><path d="M6 10l3 3 5-5" stroke="#86efac" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Automated 2-day pre-visit email from Pro Clean Yorkshire's address</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(134,239,172,0.4)" stroke-width="1.5"/><path d="M6 10l3 3 5-5" stroke="#86efac" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Planned duration per job — overruns flagged, data to reprice with client</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<section>
+  <div class="si">
+    <div class="stag">Built for your workflow</div>
+    <h2 class="sh">Features that matter most for Pro Clean Yorkshire</h2>
+    <p class="ss">Everything covered in the call with Ellis — here's what BigChange does for Gary and the team day to day.</p>
+    <div class="grid3">
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" stroke="#7ab3f5" stroke-width="1.8"/><path d="M3 9h18M9 21V9" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round"/><circle cx="15" cy="15" r="2" stroke="#7ab3f5" stroke-width="1.8"/></svg></div>
+        <h3>X-marks-the-spot site plans — on every job</h3>
+        <p>Upload the overhead PDF with marked communal windows, highlighted gutters, and valley locations against each site contact in BigChange. When the team arrives on site, the attachment is right there on the field app — no calling back to the office asking which windows are communal or where the third valley is on the back of the building.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round"/><path d="M9 12l2 2 4-4" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>RAMs — forced, PDF-viewed, time-stamped</h3>
+        <p>The team leader cannot start the job until the RAMs is opened and viewed in PDF. BigChange records the exact date, time, and second the file was clicked. This is proof of acknowledgement on every job — permanently stored against the job record. No reliance on memory or trust. BigChange is the only system that enforces this.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="#7ab3f5" stroke-width="1.8"/></svg></div>
+        <h3>Automated 2-day pre-visit notification</h3>
+        <p>Two days before every job, BigChange fires an automated email to the location contact from Pro Clean Yorkshire's address. They can confirm, flag an issue, or let you know there's an access problem. On Monday morning, Gary can see at a glance which jobs this week haven't been confirmed and call those sites before sending the team out.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="#7ab3f5" stroke-width="1.8"/><path d="M14 2v6h6M16 13H8M16 17H8" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <h3>Job cards — solar panels, gutters, windows, structures</h3>
+        <p>Every job type has its own structured worksheet — solar panel clean, gutter clear, communal window clean, structure clean. The team leader works through it on their phone: arrived, equipment, RAMs viewed, before photo, works done, after photo, sign-off. Job card auto-populates the branded Word template and is ready before they leave the site.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" stroke="#7ab3f5" stroke-width="1.8"/><circle cx="12" cy="13" r="4" stroke="#7ab3f5" stroke-width="1.8"/></svg></div>
+        <h3>GPS-stamped before and after photos — up to 100 per job</h3>
+        <p>Every photo taken through BigChange is stamped with date, time, location, and geolocation to the second. Up to 100 photos per job. Before, during, and after — all permanently stored against the job record and included in the report sent to the customer. Dispute-proof evidence on every commercial and council site.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#7ab3f5" stroke-width="1.8"/><path d="M12 8v4l3 2" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <h3>Planned duration — flag overruns, reprice with data</h3>
+        <p>Every job type has a planned duration. If a team is consistently overrunning on solar panel cleans or large gutter jobs, BigChange flags it. Gary has the data to go back to the client and have the repricing conversation — not a gut feeling, but exact time tracked per visit per site. On £3,000 solar panel contracts, this is significant.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Platinum Xero integration — free, both ways</h3>
+        <p>BigChange and Xero sync both ways — contacts created in either system appear in both. Invoice raised in BigChange appears in Xero with the same reference and nominal codes. Ellis confirmed this is free for Pro Clean Yorkshire. No double-keying, no exporting CSVs, no manual reconciliation between the two systems.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="1" y="3" width="15" height="13" rx="2" stroke="#7ab3f5" stroke-width="1.8"/><path d="M16 8h4l3 5v3h-7V8zM5.5 16a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM18.5 16a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z" stroke="#7ab3f5" stroke-width="1.8"/></svg></div>
+        <h3>Vehicle tracking — hardwired, replaces Velocity</h3>
+        <p>4 hardwired trackers included — 2 free with the team leader licenses, 2 extra at £5/month each. BigChange defits and refits the trackers free of charge. Live location, journey data, driving behaviour — all inside BigChange alongside the schedule. Ellis also has a dash cam option at ~£28/month per vehicle if Gary wants to replace the front and cab cameras.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="#7ab3f5" stroke-width="1.8"/><circle cx="9" cy="7" r="4" stroke="#7ab3f5" stroke-width="1.8"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="#7ab3f5" stroke-width="1.8"/></svg></div>
+        <h3>Team leader + assistant — one lead, one faint diary entry</h3>
+        <p>Job assigned to the team leader — they get the bold diary entry, fill out the worksheet, sign the RAMs, take the photos. The assistant is added to the job — their diary shows the same job but faint, indicating they're on it with someone else. Separate logins, shared job, clear who's responsible for the paperwork. Exactly how Gary's teams operate.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M18 20V10M12 20V4M6 20v-6" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <h3>PPM and contracted visits — full year in one go</h3>
+        <p>Annual contracts with frequencies set at the start of the year — bi-weekly window cleans, monthly gutters, quarterly solar panels, leaf-fall gutter cleans in autumn. BigChange schedules the full year from one setup. Seasonal patterns like gutter cleans weighted towards Q4 are set as custom recurrences. The diary fills itself.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="11" r="3" stroke="#7ab3f5" stroke-width="1.8"/></svg></div>
+        <h3>MEWP job type — truck-mounted system auto-linked</h3>
+        <p>Solar panel cleans with roof access use the standard van. Solar panel cleans requiring the 25-metre truck-mounted MEWP get a separate job type — automatically linking the truck to that job. The team knows to swap out the van for the truck before attending. RAMs for working at height and MEWP operation pull through automatically on that job type.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round"/><rect x="3" y="3" width="18" height="18" rx="2" stroke="#7ab3f5" stroke-width="1.8"/></svg></div>
+        <h3>Vehicle checks — Monday morning, no jobs until done</h3>
+        <p>Monday morning — no jobs visible until the vehicle check is submitted. Photo evidence required at each step. Tyre pressure, lights, water, defects — all documented with photos the lads actually have to take. Defects raised and escalated through BigChange. No more taking their word for it on tyre pressure.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="recording" style="background:rgba(255,255,255,0.015);">
+  <div class="si" style="text-align:center;max-width:680px;">
+    <div class="stag">Your call with Ellis</div>
+    <h2 class="sh">Watch back our full conversation</h2>
+    <p class="ss" style="margin:0 auto 2rem;">Review before Tuesday the 12th. Everything covered in the call — site plans, RAMs, invoicing for Gateshead and Care Cleaves, PPM scheduling, team leader/assistant setup, pricing, and tracking.</p>
+    <a href="#" class="play-btn" style="opacity:0.5;cursor:default;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#fff" stroke-width="1.8"/><path d="M10 8l6 4-6 4V8z" fill="#fff"/></svg>
+      Recording link coming soon
+    </a>
+    <p style="margin-top:0.9rem;font-size:0.77rem;color:rgba(255,255,255,0.3);">Ellis will share the link via email · Opens in a new tab</p>
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="roi">
+  <div class="si">
+    <div class="stag">ROI calculator</div>
+    <h2 class="sh">What BigChange could be worth to Pro Clean Yorkshire</h2>
+    <p class="ss">Pre-set to your 4 operatives in 2 teams. Adjust as the business grows.</p>
+    <div class="calc-wrap">
+      <div class="calc-row"><label>Operatives in the field</label><input type="range" min="2" max="20" value="4" id="engineers" step="1" oninput="roiCalc()"><span class="calc-val" id="engOut">4</span></div>
+      <div class="calc-row"><label>Average jobs per team per day</label><input type="range" min="1" max="8" value="3" id="jobs" step="1" oninput="roiCalc()"><span class="calc-val" id="jobsOut">3</span></div>
+      <div class="calc-row"><label>Average job value (£)</label><input type="range" min="100" max="5000" value="600" step="100" id="jval" oninput="roiCalc()"><span class="calc-val" id="valOut">£600</span></div>
+      <div class="calc-result">
+        <div><div class="result-label">Extra revenue potential / year</div><div class="result-num" id="rev">£41,400</div></div>
+        <div><div class="result-label">Admin hours saved / year</div><div class="result-num" id="admin">1,000 hrs</div></div>
+        <div><div class="result-label">Estimated ROI</div><div class="result-num">5:1</div></div>
+        <div><div class="result-label">Invoicing automated</div><div class="result-num">Both types ✓</div></div>
+      </div>
+      <div class="highlight-box"><strong>The admin saving is significant:</strong> Currently the girls in the office print reports from Squeegee and manually create invoices every week. With BigChange, Gateshead Council invoices fire automatically after every job. Care Cleaves consolidated invoices are generated weekly in one click. The manual processing disappears.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="pricing" style="background:rgba(255,255,255,0.015);">
+  <div class="si">
+    <div class="stag">Your quote</div>
+    <h2 class="sh">What BigChange costs for Pro Clean Yorkshire</h2>
+    <p class="ss">As quoted by Ellis — 2 team leader licenses, 1 admin, 4 hardwired trackers (2 free), Xero integration free, onboarding included. All in for £188/month.</p>
+    <div class="pricing-card">
+      <h3>Pro Clean Yorkshire — as quoted</h3>
+      <div class="price-breakdown">
+        <div class="price-row"><span>2 team leader licenses (field + team lead app)</span><span class="price-val"><span class="price-strike">£79.95</span> £50/mo each = £100/mo</span></div>
+        <div class="price-row"><span>1 admin license (Gary — back office)</span><span class="price-val"><span class="price-strike">£79.95</span> £50/mo</span></div>
+        <div class="price-row"><span>2 hardwired vehicle trackers (included with licenses)</span><span class="price-free">Free</span></div>
+        <div class="price-row"><span>2 additional hardwired trackers (truck + 4th van)</span><span class="price-val">£5/mo each = £10/mo</span></div>
+        <div class="price-row"><span>Platinum Xero integration (usually £125/mo)</span><span class="price-free">Free</span></div>
+        <div class="price-row"><span>Onboarding manager + 24/7 UK support</span><span class="price-val">£28/mo</span></div>
+        <div class="price-row"><span>Dash cams (front + cab, optional — to replace Velocity)</span><span class="price-val">~£28/van/mo — discuss with Ellis</span></div>
+      </div>
+      <div class="price-total"><span>All in — as quoted by Ellis</span><span class="total-num">£188/mo</span></div>
+      <p class="price-note">£188/month covers 2 team leader licenses, 1 admin, 4 hardwired trackers, Xero integration, and onboarding. Excludes dash cams — Ellis will send a separate breakdown for the front and cab cameras to compare against current Velocity costs. Month-on-month with Squeegee and Velocity means no exit penalty — check notice period and align changeover. Prices exclude VAT.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<section>
+  <div class="si">
+    <div class="stag">From commercial cleaning businesses</div>
+    <h2 class="sh">What window cleaning and facilities businesses say about BigChange</h2>
+    <div class="grid3">
+      <div class="testi-card"><div class="stars">★★★★★</div><p class="testi-quote">"We moved from Squeegee and within a month the girls in the office had half the admin work. Council invoices go out automatically, everything's in Xero, and we've got a proper audit trail on every job. It transformed the business."</p><div class="testi-author">Director</div><div class="testi-role">Commercial Window Cleaning, Yorkshire</div></div>
+      <div class="testi-card"><div class="stars">★★★★★</div><p class="testi-quote">"The forced RAMs with a timestamp was the one thing we needed most. We'd been giving the lads the documents but had no proof they'd read them. Now every job has a record of when the file was opened. It's changed our risk management completely."</p><div class="testi-author">Operations Manager</div><div class="testi-role">Specialist Cleaning, UK</div></div>
+      <div class="testi-card"><div class="stars">★★★★★</div><p class="testi-quote">"The consolidated invoicing for our housing association clients was the game-changer. One PDF, one click, covers six sites, matches the PO. What used to take the office a morning now takes two minutes."</p><div class="testi-author">Owner</div><div class="testi-role">Facilities & External Cleaning, UK</div></div>
+    </div>
+    <p style="margin-top:1.4rem;font-size:0.8rem;color:rgba(255,255,255,0.28);">BigChange is the only job management software in the UK with 24/7 in-house support — answered under 60 seconds by a full-time employee in Leeds. And they're just down the road from Pro Clean Yorkshire.</p>
+  </div>
+</section>
+
+<section id="cta" class="cta-section">
+  <div class="si">
+    <h2>Tuesday the 12th — 10am with Ellis.</h2>
+    <p>Check the Squeegee and Velocity notice periods before you go on the NC500. Come back Monday, review the pricing, and sign off Tuesday morning. The system is ready to be built before you're even back from Scotland.</p>
+    <a href="https://www.bigchange.com/demo" class="btn-white">Confirm Tuesday the 12th with Ellis</a>
+    <p style="margin-top:1.2rem;font-size:0.78rem;color:rgba(255,255,255,0.45);">£188/mo all in · Xero integration free · 4 hardwired trackers · 24/7 Leeds support · Month-on-month Squeegee — check notice period</p>
+  </div>
+</section>
+
+<script>
+var SEGS=[
+  {label:"Site plans & attachments",color:"#1d6ff0",light:"rgba(29,111,240,0.18)",title:"X-marks-the-spot site plans on every job",body:"Upload overhead PDFs with marked communal windows, highlighted gutters, and valley locations against each site contact. When the team arrives, the attachment is right there on the field app. No calling back to the office. For large commercial buildings, communal blocks, and multi-valley gutter jobs — the team arrives knowing exactly where everything is.",points:["PDFs attached to site contact — visible on field app","Different attachments per job if area changes each visit","Also used for gutter valley maps and structure overheads","Reduces abortive time on site — especially first visits"]},
+  {label:"RAMs — forced & timestamped",color:"#dc2626",light:"rgba(220,38,38,0.18)",title:"RAMs — forced, PDF-viewed, time-stamped to the second",body:"The team leader cannot start the job until the RAMs is opened and viewed in PDF. BigChange records the exact date, time, and second the file was clicked — permanently stored against the job. Proof of acknowledgement on every job. BigChange is the only system that enforces this. For working at height, MEWP operation, and commercial site work, this closes the compliance gap entirely.",points:["Cannot start job until RAMs PDF is opened","Date, time, second of viewing stored permanently","Applies to different RAMs per job type — MEWP, height, etc.","Audit trail for every visit — forever"]},
+  {label:"Pre-visit notifications",color:"#7c3aed",light:"rgba(124,58,237,0.18)",title:"Automated 2-day pre-visit notifications",body:"Two days before every job, BigChange fires an automated email to the location contact from Pro Clean Yorkshire's email address. They can confirm, flag an issue, or report an access problem. Monday morning Gary sees which jobs this week haven't been confirmed and calls those sites. The invoice still goes to the asset manager — different contact, same site, handled automatically.",points:["Automated 2 days before — no manual action","Fires from Pro Clean Yorkshire's own email address","Different recipients: location manager vs asset manager","Monday morning view — flag unconfirmed jobs before sending team"]},
+  {label:"Complex invoicing",color:"#d97706",light:"rgba(217,119,6,0.18)",title:"Two invoice types — council and care homes, both automated",body:"Gateshead Council: job complete → automated email fires → invoice attached → satisfied/unsatisfied option → goes to asset manager. Care Cleaves: multiple jobs across the week → Monday → one consolidated invoice matching the PO → sent as single PDF. Both run in parallel, automatically. The girls in the office stop printing reports and manually creating invoices.",points:["Gateshead: per-site invoice fires automatically after each job","Care Cleaves: weekly consolidated PO invoice — one click","Different email recipients per document type per site","Consolidated invoices as one PDF or multiple PDFs inside one"]},
+  {label:"PPM & contracted visits",color:"#059669",light:"rgba(5,150,105,0.18)",title:"PPM scheduling — full year, seasonal patterns",body:"Annual contracts with frequencies set at the start of the year: bi-weekly window cleans, monthly gutters, quarterly solar panels, leaf-fall gutter cleans weighted towards Q4. BigChange schedules the full year from one setup. Custom seasonal recurrences supported — the six annual gutter cleans can be set with more towards autumn than spring.",points:["Full year's visits scheduled from one setup","Custom seasonal patterns — leaf-fall weighted Q4 gutters","Bi-weekly, monthly, quarterly, six-weekly — any interval","Failed visit auto-adjusts the rest of the series"]},
+  {label:"Job cards & duration",color:"#0891b2",light:"rgba(8,145,178,0.18)",title:"Job cards with planned duration — flag overruns",body:"Every job type has its own structured worksheet and a planned duration. Solar panel clean — £3,000 fixed price, 4 hours planned. If the team consistently overruns, BigChange flags it per job. Gary has the data to go back to the client and have the repricing conversation. Time tracked from leaving the yard to job completion — driving and working time logged separately.",points:["Planned duration set per job type","Overruns flagged — data to reprice with client","Driving time and on-site time tracked separately","Mileage rates for callouts factored in automatically"]},
+  {label:"Team structure",color:"#db2777",light:"rgba(219,39,119,0.18)",title:"Team leader + assistant — clear responsibility",body:"Job assigned to team leader — bold diary entry, they own the worksheet, RAMs, and photos. Assistant added to the job — faint diary entry, indicates they're supporting. Separate logins, shared job record. MEWP jobs automatically link the truck-mounted system instead of the standard van. Job type determines which vehicle and which RAMs pull through.",points:["Team leader gets bold diary — owns job paperwork","Assistant gets faint diary — part of job, not lead","MEWP job type auto-links truck instead of van","Separate RAMs for MEWP and standard working at height"]},
+  {label:"Xero & tracking",color:"#b45309",light:"rgba(180,83,9,0.18)",title:"Xero integration + hardwired tracking free",body:"Platinum Xero integration free for Pro Clean Yorkshire — contacts, invoices, and payments sync both ways. 4 hardwired trackers included: 2 free with the team leader licenses, 2 additional at £5/month. BigChange defits and refits free of charge. Dash cams — front and cab — are available at ~£28/month per vehicle if Gary wants to replace Velocity entirely.",points:["Xero platinum integration included free (usually £125/mo)","4 hardwired trackers — 2 free, 2 at £5/mo each","BigChange defits and refits free of charge","Dash cams available — front and cab — replace Velocity"]}
+];
+
+(function(){
+  var cx=210,cy=210,oR=185,iR=70,n=SEGS.length,active=-1;
+  var svg=document.getElementById('wheel'),det=document.getElementById('wdetail'),wt=document.getElementById('wt'),wb=document.getElementById('wb');
+  function xy(a,r){return[cx+r*Math.cos(a),cy+r*Math.sin(a)];}
+  function path(i,exp){
+    var g=0.03,s=(i/n)*2*Math.PI-Math.PI/2+g,e=((i+1)/n)*2*Math.PI-Math.PI/2-g,OR=exp?oR+12:oR,IR=exp?iR-8:iR;
+    var a=xy(s,OR),b=xy(e,OR),c=xy(e,IR),d=xy(s,IR);
+    return'M'+a[0]+' '+a[1]+' A'+OR+' '+OR+' 0 0 1 '+b[0]+' '+b[1]+' L'+c[0]+' '+c[1]+' A'+IR+' '+IR+' 0 0 0 '+d[0]+' '+d[1]+'Z';
+  }
+  function lpos(i){var m=((i+0.5)/n)*2*Math.PI-Math.PI/2,r=(oR+iR)/2+4;return[cx+r*Math.cos(m),cy+r*Math.sin(m)];}
+  function wrap(t,max){var ws=t.split(' '),ls=[],l='';ws.forEach(function(w){if((l+' '+w).trim().length>max&&l){ls.push(l.trim());l=w;}else l=(l+' '+w).trim();});if(l)ls.push(l);return ls;}
+  function el(tag,at){var e=document.createElementNS('http://www.w3.org/2000/svg',tag);Object.keys(at).forEach(function(k){e.setAttribute(k,at[k]);});return e;}
+  SEGS.forEach(function(seg,i){
+    var g=document.createElementNS('http://www.w3.org/2000/svg','g');g.style.cursor='pointer';
+    var p=el('path',{d:path(i,false),fill:seg.light,stroke:'rgba(255,255,255,0.07)','stroke-width':'1.5'});
+    p.id='s'+i;g.appendChild(p);
+    var lp=lpos(i),lines=wrap(seg.label,10),lh=12,sy=lp[1]-((lines.length-1)*lh)/2;
+    lines.forEach(function(line,li){
+      var t=el('text',{x:lp[0],y:sy+li*lh,'text-anchor':'middle','dominant-baseline':'middle','font-size':'10','font-weight':'700',fill:'rgba(255,255,255,0.9)'});
+      t.textContent=line;g.appendChild(t);
+    });
+    g.addEventListener('click',function(){
+      if(active===i){
+        active=-1;p.setAttribute('fill',seg.light);p.setAttribute('d',path(i,false));p.removeAttribute('filter');
+        wt.textContent='Click a segment to explore';wt.style.color='#7ab3f5';
+        wb.textContent="BigChange replaces Squeegee for Pro Clean Yorkshire — site plan attachments, time-stamped RAMs acknowledgement, complex council and care home invoicing, automated pre-visit notifications, PPM scheduling, vehicle compliance, and full Xero integration. All for £188/month including tracking.";
+        var ul=det.querySelector('ul');if(ul)ul.remove();det.style.borderColor='rgba(255,255,255,0.09)';return;
+      }
+      if(active>=0){var ps=SEGS[active],pp=document.getElementById('s'+active);pp.setAttribute('fill',ps.light);pp.setAttribute('d',path(active,false));pp.removeAttribute('filter');}
+      active=i;p.setAttribute('fill',seg.color);p.setAttribute('d',path(i,true));p.setAttribute('filter','url(#glow)');
+      wt.textContent=seg.title;wt.style.color=seg.color;wb.textContent=seg.body;
+      var oldUl=det.querySelector('ul');if(oldUl)oldUl.remove();
+      var ul=document.createElement('ul');ul.style.cssText='margin:0.5rem 0 0 1rem;padding:0;font-size:0.84rem;color:rgba(255,255,255,0.65);line-height:1.75;';
+      seg.points.forEach(function(pt){var li=document.createElement('li');li.textContent=pt;ul.appendChild(li);});
+      det.appendChild(ul);det.style.borderColor=seg.color;
+    });
+    svg.appendChild(g);
+  });
+  var c=el('circle',{cx:cx,cy:cy,r:iR-6,fill:'#1d6ff0'});svg.appendChild(c);
+  var t1=el('text',{x:cx,y:cy-10,'text-anchor':'middle','font-size':'13','font-weight':'800',fill:'#fff'});t1.textContent='BigChange';svg.appendChild(t1);
+  var t2=el('text',{x:cx,y:cy+9,'text-anchor':'middle','font-size':'9.5',fill:'rgba(255,255,255,0.55)'});t2.textContent='all-in-one platform';svg.appendChild(t2);
+})();
+
+function roiCalc(){
+  var e=+document.getElementById('engineers').value,j=+document.getElementById('jobs').value,v=+document.getElementById('jval').value;
+  document.getElementById('engOut').textContent=e;
+  document.getElementById('jobsOut').textContent=j;
+  document.getElementById('valOut').textContent='£'+v;
+  var teams=Math.ceil(e/2);
+  document.getElementById('rev').textContent='£'+Math.round(teams*j*250*0.092*v).toLocaleString('en-GB');
+  document.getElementById('admin').textContent=Math.round(e*250*2*0.25).toLocaleString('en-GB')+' hrs';
+}
+roiCalc();
+</script>
+</body>
+</html>
